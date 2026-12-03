@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Science Fun Learning - Perubahan Wujud Zat (IPA Kelas 7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --turquoise: #14b8a6;
+      --yellow: #facc15;
+      --orange: #fb923c;
+      --pink: #f472b6;
+      --mint: #34d399;
+      --mint-light: #d1fae5;
+      --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 45%, #fef9c3 100%);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow: 0 12px 30px rgba(2, 132, 199, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    /* Decorative Floating Bubbles */
+    .bg-shapes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.25;
+      animation: floatBubble 12s infinite ease-in-out;
+    }
+    .b1 { width: 180px; height: 180px; background: var(--sky); top: -40px; left: -40px; }
+    .b2 { width: 220px; height: 220px; background: var(--pink); bottom: 5%; right: -60px; animation-delay: 2s; }
+    .b3 { width: 140px; height: 140px; background: var(--yellow); top: 40%; left: 5%; animation-delay: 4s; }
+    .b4 { width: 160px; height: 160px; background: var(--mint); top: 15%; right: 12%; animation-delay: 6s; }
+
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-22px) scale(1.05); }
+    }
+
+    /* Top Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 3px solid #bae6fd;
+      padding: 10px 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--sky), var(--turquoise));
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 10px rgba(20, 184, 166, 0.3);
+    }
+
+    .logo-text strong {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      color: var(--sky-dark);
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+
+    .logo-text span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-pill {
+      background: #e0f2fe;
+      color: var(--sky-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: none;
+    }
+
+    .btn-sound {
+      background: #fef08a;
+      border: 2px solid #eab308;
+      color: #854d0e;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .btn-sound:hover { transform: scale(1.05); }
+
+    /* Navigation Bar */
+    .nav-bar {
+      max-width: 1140px;
+      margin: 8px auto 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover { background: #e0f2fe; color: var(--sky-dark); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--sky-dark), var(--turquoise));
+      color: white;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      max-width: 1080px;
+      width: 100%;
+      margin: 20px auto 40px;
+      padding: 0 16px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeSlideUp 0.35s ease;
+    }
+    .page.active { display: block; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      color: var(--sky-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12);
+    }
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      color: white;
+    }
+    .btn-warning {
+      background: linear-gradient(135deg, #facc15, #fb923c);
+      color: #431407;
+    }
+    .btn-pink {
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+      color: white;
+    }
+    .btn-mint {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #064e3b;
+    }
+    .btn-outline {
+      background: white;
+      border: 2px solid #cbd5e1;
+      color: var(--text-main);
+      box-shadow: none;
+    }
+
+    /* PAGE 1: BERANDA */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #fef08a;
+      color: #854d0e;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      line-height: 1.12;
+      background: linear-gradient(135deg, #0284c7, #0d9488, #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 1.35rem;
+      color: #0f766e;
+      margin-bottom: 14px;
+    }
+
+    .character-box {
+      background: #ecfeff;
+      border-left: 5px solid var(--turquoise);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      color: #155e75;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid #bae6fd;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--sky-dark);
+    }
+
+    /* 3D Style SVG Science Illustration */
+    .hero-visual {
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 60%, #ccfbf1 100%);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      border: 3px solid white;
+      box-shadow: inset 0 -10px 20px rgba(255,255,255,0.6);
+    }
+    .float-slow { animation: floatBubble 4s infinite ease-in-out; }
+    .float-fast { animation: floatBubble 3s infinite ease-in-out reverse; }
+
+    /* PAGE 2: TUJUAN PEMBELAJARAN */
+    .cp-banner {
+      background: linear-gradient(135deg, #0284c7, #14b8a6);
+      color: white;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+    .tp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .tp-card {
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border-bottom: 5px solid var(--sky);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      transition: transform 0.25s;
+    }
+    .tp-card:hover { transform: translateY(-6px); }
+    .tp-card:nth-child(2) { border-bottom-color: var(--turquoise); }
+    .tp-card:nth-child(3) { border-bottom-color: var(--orange); }
+    .tp-card:nth-child(4) { border-bottom-color: var(--pink); }
+    .tp-icon {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    /* PAGE 3: MATERI INTERAKTIF */
+    .materi-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .materi-tab {
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      transition: all 0.2s;
+    }
+    .materi-tab.active {
+      border-color: var(--sky-dark);
+      background: #e0f2fe;
+      color: var(--sky-dark);
+      transform: scale(1.03);
+    }
+    .materi-tab .m-emoji { font-size: 1.7rem; display: block; margin-bottom: 4px; }
+
+    .materi-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: center;
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      border: 2px solid #e2e8f0;
+    }
+    .materi-anim-box {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    }
+    .heat-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .heat-in { background: #ffedd5; color: #c2410c; }
+    .heat-out { background: #dbeafe; color: #1d4ed8; }
+
+    /* PAGE 4: SIMULASI PARTIKEL */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .canvas-wrapper {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 12px;
+      text-align: center;
+      border: 4px solid #38bdf8;
+    }
+    canvas#particleCanvas {
+      width: 100%;
+      max-width: 420px;
+      height: 300px;
+      background: radial-gradient(circle at center, #1e293b, #0f172a);
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto;
+    }
+    .state-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .state-btn {
+      padding: 12px;
+      border-radius: 14px;
+      border: 3px solid transparent;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .state-btn.padat { background: #bae6fd; color: #0369a1; }
+    .state-btn.cair { background: #99f6e4; color: #0f766e; }
+    .state-btn.gas { background: #fed7aa; color: #c2410c; }
+    .state-btn.active {
+      border-color: #1e293b;
+      transform: scale(1.04);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .change-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .change-chip {
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .change-chip:hover, .change-chip.active {
+      border-color: var(--turquoise);
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+
+    /* PAGE 5: GAME EDUKASI */
+    .game-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #fef9c3;
+      border: 2px solid #facc15;
+      padding: 14px 20px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+    .game-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .game-tab-btn {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .game-tab-btn.active {
+      background: var(--pink);
+      color: white;
+      border-color: #db2777;
+    }
+    .game-box { display: none; }
+    .game-box.active { display: block; }
+
+    .game-grid-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .game-opt-card {
+      background: white;
+      border: 3px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .game-opt-card:hover { border-color: var(--sky); transform: translateY(-3px); }
+    .game-opt-card.correct { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+    .game-opt-card.wrong { background: #fee2e2; border-color: #ef4444; color: #b91c1c; animation: shake 0.35s; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .sort-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+      align-items: center;
+      background: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      border: 2px solid #e2e8f0;
+    }
+
+    /* PAGE 6: KUIS */
+    .quiz-item {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 2px solid #e2e8f0;
+    }
+    .quiz-q {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 2px solid #cbd5e1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--sky); background: #f0f9ff; }
+    .quiz-opt input { accent-color: var(--sky-dark); transform: scale(1.2); }
+
+    .pembahasan-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .pembahasan-box.benar { background: #dcfce7; border-left: 4px solid #16a34a; color: #14532d; }
+    .pembahasan-box.salah { background: #fee2e2; border-left: 4px solid #dc2626; color: #7f1d1d; }
+
+    /* PAGE 7: HASIL BELAJAR */
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .stat-card {
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      border: 2px solid #e2e8f0;
+    }
+    .stat-card span {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .stat-card strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.8rem;
+      color: var(--sky-dark);
+    }
+
+    .alert-box {
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      margin-top: 16px;
+      display: none;
+    }
+    .alert-loading { background: #e0f2fe; color: #0369a1; border: 2px solid #38bdf8; }
+    .alert-success { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .alert-error { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+
+    /* Footer Navigation */
+    .page-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 820px) {
+      .hero-grid, .materi-stage, .sim-layout {
+        grid-template-columns: 1fr;
+      }
+      .hero-title { font-size: 2rem; }
+      .sort-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative Background -->
+  <div class="bg-shapes">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-area">
+        <div class="logo-badge">🧪</div>
+        <div class="logo-text">
+          <strong>SCIENCE FUN LEARNING</strong>
+          <span>IPA Kelas 7 SMP • Kurikulum Merdeka</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div id="studentBadge" class="student-pill">👤 <span id="badgeText"></span></div>
+        <button id="soundToggle" class="btn-sound" onclick="toggleSound()">🔊 Suara: ON</button>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Navigasi Halaman">
+      <button class="nav-btn active" data-page="1" onclick="goToPage(1)">🏠 1. Beranda</button>
+      <button class="nav-btn" data-page="2" onclick="goToPage(2)">🎯 2. Tujuan</button>
+      <button class="nav-btn" data-page="3" onclick="goToPage(3)">📚 3. Materi</button>
+      <button class="nav-btn" data-page="4" onclick="goToPage(4)">⚛️ 4. Simulasi</button>
+      <button class="nav-btn" data-page="5" onclick="goToPage(5)">🎮 5. Game</button>
+      <button class="nav-btn" data-page="6" onclick="goToPage(6)">📝 6. Kuis</button>
+      <button class="nav-btn" data-page="7" onclick="goToPage(7)">🏆 7. Hasil</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== HALAMAN 1: BERANDA ==================== -->
+    <section id="page-1" class="page active">
+      <div class="card">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-badge">✨ Media Pembelajaran Interaktif IPA Kelas 7</span>
+            <h1 class="hero-title">SCIENCE FUN LEARNING</h1>
+            <h2 class="hero-sub">PERUBAHAN WUJUD ZAT</h2>
+            <p style="color: var(--text-muted); margin-bottom: 14px; font-weight: 600;">
+              Ayo jelajahi keajaiban alam di sekitar kita! Pelajari bagaimana es batu bisa mencair, air mendidih menjadi uap, hingga terbentuknya awan di langit.
+            </p>
+            <div class="character-box">
+              🌟 <strong>Nilai Karakter:</strong> Kembangkan <em>rasa ingin tahu</em>, bersikap <em>teliti</em> saat mengamati simulasi, penuh <em>tanggung jawab</em> dalam mengerjakan kuis, serta senantiasa <em>bersyukur atas kebesaran ciptaan Allah SWT</em> yang mengatur siklus zat di bumi.
+            </div>
+
+            <div class="form-group">
+              <label for="inputNama">Nama Lengkap Siswa</label>
+              <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Ahmad Fauzan" />
+            </div>
+            <div class="form-group">
+              <label for="inputKelas">Kelas</label>
+              <input type="text" id="inputKelas" class="form-control" placeholder="Contoh: 7A" />
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; font-size: 1.15rem;" onclick="mulaiBelajar()">
+              🚀 MULAI BELAJAR
+            </button>
+          </div>
+
+          <!-- Ilustrasi Kartun Sains 3D (Es Batu, Air, Uap Air, dan Awan) -->
+          <div class="hero-visual">
+            <svg viewBox="0 0 360 320" width="100%" style="max-width: 340px;">
+              <defs>
+                <radialGradient id="cloudGrad" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#cbd5e1"/>
+                </radialGradient>
+                <linearGradient id="iceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e0f2fe"/>
+                  <stop offset="50%" stop-color="#7dd3fc"/>
+                  <stop offset="100%" stop-color="#0284c7"/>
+                </linearGradient>
+                <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#0369a1"/>
+                </linearGradient>
+                <filter id="shadow3d" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0284c7" flood-opacity="0.25"/>
+                </filter>
+              </defs>
+
+              <!-- Awan 3D di atas -->
+              <g class="float-slow" filter="url(#shadow3d)">
+                <circle cx="130" cy="68" r="32" fill="url(#cloudGrad)"/>
+                <circle cx="175" cy="56" r="42" fill="url(#cloudGrad)"/>
+                <circle cx="225" cy="68" r="34" fill="url(#cloudGrad)"/>
+                <rect x="115" y="65" width="125" height="35" rx="18" fill="url(#cloudGrad)"/>
+                <!-- Wajah lucu awan -->
+                <circle cx="162" cy="68" r="3.5" fill="#334155"/>
+                <circle cx="192" cy="68" r="3.5" fill="#334155"/>
+                <path d="M170 76 Q177 84 184 76" stroke="#334155" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <text x="177" y="22" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#0369a1" font-weight="bold">☁️ AWAN (KONDENSASI)</text>
+              </g>
+
+              <!-- Uap Air Naik -->
+              <g class="float-fast" stroke="#0ea5e9" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8">
+                <path d="M135 180 Q120 155 135 130 T135 108"/>
+                <path d="M180 185 Q195 155 180 130 T180 108"/>
+                <path d="M225 180 Q210 155 225 130 T225 108"/>
+                <text x="292" y="145" text-anchor="middle" font-family="Fredoka" font-size="12" fill="#0284c7" stroke="none" font-weight="bold">💨 UAP AIR</text>
+              </g>
+
+              <!-- Genangan Air Cair -->
+              <g filter="url(#shadow3d)">
+                <ellipse cx="215" cy="255" rx="95" ry="32" fill="url(#waterGrad)"/>
+                <ellipse cx="205" cy="248" rx="60" ry="12" fill="#7dd3fc" opacity="0.55"/>
+                <text x="230" y="262" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#ffffff" font-weight="bold">💧 AIR (CAIR)</text>
+              </g>
+
+              <!-- Es Batu Kubus 3D -->
+              <g class="float-slow" filter="url(#shadow3d)">
+                <rect x="55" y="195" width="82" height="82" rx="18" fill="url(#iceGrad)" stroke="#ffffff" stroke-width="3"/>
+                <rect x="66" y="205" width="26" height="14" rx="7" fill="#ffffff" opacity="0.65"/>
+                <!-- Wajah lucu es batu -->
+                <circle cx="84" cy="238" r="4" fill="#0f172a"/>
+                <circle cx="110" cy="238" r="4" fill="#0f172a"/>
+                <path d="M90 248 Q97 255 104 248" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <text x="96" y="298" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#0369a1" font-weight="bold">🧊 ES BATU (PADAT)</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 2: TUJUAN PEMBELAJARAN ==================== -->
+    <section id="page-2" class="page">
+      <div class="card">
+        <h2 class="section-title">🎯 Capaian & Tujuan Pembelajaran</h2>
+        <p class="section-subtitle">Panduan belajar IPA Fase D (Kelas 7 SMP) berdasarkan Kurikulum Merdeka.</p>
+
+        <div class="cp-banner">
+          <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; font-weight: 800;">Capaian Pembelajaran (CP)</div>
+          <h3 style="font-size: 1.35rem; margin-top: 4px;">"Peserta didik mampu mengidentifikasi perubahan wujud zat."</h3>
+        </div>
+
+        <div class="tp-grid">
+          <div class="tp-card">
+            <span class="tp-icon">🔍</span>
+            <h3 style="color: var(--sky-dark); margin-bottom: 6px;">1. Mengidentifikasi</h3>
+            <p style="font-size: 0.94rem; color: var(--text-muted); font-weight: 600;">
+              Peserta didik mampu mengidentifikasi berbagai peristiwa perubahan wujud zat (padat, cair, dan gas) dengan teliti.
+            </p>
+          </div>
+
+          <div class="tp-card">
+            <span class="tp-icon">⚖️</span>
+            <h3 style="color: #0f766e; margin-bottom: 6px;">2. Membedakan 6 Proses</h3>
+            <p style="font-size: 0.94rem; color: var(--text-muted); font-weight: 600;">
+              Peserta didik mampu membedakan proses <strong>mencair, membeku, menguap, mengembun, menyublim,</strong> dan <strong>mengkristal/deposisi</strong>.
+            </p>
+          </div>
+
+          <div class="tp-card">
+            <span class="tp-icon">🏡</span>
+            <h3 style="color: #c2410c; margin-bottom: 6px;">3. Contoh Sehari-hari</h3>
+            <p style="font-size: 0.94rem; color: var(--text-muted); font-weight: 600;">
+              Peserta didik mampu memberikan contoh nyata perubahan wujud zat dalam kehidupan sehari-hari dan mensyukuri ciptaan Allah.
+            </p>
+          </div>
+
+          <div class="tp-card">
+            <span class="tp-icon">🔥</span>
+            <h3 style="color: #be185d; margin-bottom: 6px;">4. Hubungan dengan Kalor</h3>
+            <p style="font-size: 0.94rem; color: var(--text-muted); font-weight: 600;">
+              Peserta didik mampu menjelaskan hubungan antara perubahan wujud zat dengan peristiwa <strong>menyerap</strong> atau <strong>melepaskan kalor</strong> secara sederhana.
+            </p>
+          </div>
+        </div>
+
+        <div class="page-footer-nav">
+          <button class="btn btn-outline" onclick="goToPage(1)">⬅️ Kembali</button>
+          <button class="btn btn-primary" onclick="goToPage(3)">Lanjut ke Materi Interaktif ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 3: MATERI INTERAKTIF ==================== -->
+    <section id="page-3" class="page">
+      <div class="card">
+        <h2 class="section-title">📚 Materi Interaktif: 6 Perubahan Wujud Zat</h2>
+        <p class="section-subtitle">Klik salah satu tombol di bawah untuk melihat animasi, penjelasan, dan contoh sehari-harinya!</p>
+
+        <div class="materi-tabs" id="materiTabs"></div>
+
+        <div class="materi-stage" id="materiStage">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+
+        <div class="page-footer-nav">
+          <button class="btn btn-outline" onclick="goToPage(2)">⬅️ Tujuan</button>
+          <button class="btn btn-primary" onclick="goToPage(4)">Coba Simulasi Partikel ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 4: SIMULASI INTERAKTIF ==================== -->
+    <section id="page-4" class="page">
+      <div class="card">
+        <h2 class="section-title">⚛️ Simulasi Susunan Partikel & Kalor</h2>
+        <p class="section-subtitle">Amati perbedaan gerak partikel zat padat, cair, dan gas serta pengaruh kalor!</p>
+
+        <div class="sim-layout">
+          <div>
+            <div class="canvas-wrapper">
+              <canvas id="particleCanvas" width="420" height="300"></canvas>
+            </div>
+            <div class="state-btns">
+              <button class="state-btn padat active" id="btnStatePadat" onclick="setSimState('padat')">🧊 PADAT</button>
+              <button class="state-btn cair" id="btnStateCair" onclick="setSimState('cair')">💧 CAIR</button>
+              <button class="state-btn gas" id="btnStateGas" onclick="setSimState('gas')">💨 GAS</button>
+            </div>
+          </div>
+
+          <div style="background: #f8fafc; padding: 20px; border-radius: 20px; border: 2px solid #e2e8f0;">
+            <h3 style="color: var(--sky-dark); margin-bottom: 6px;">Pilih Jenis Perubahan Wujud:</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">Klik proses di bawah untuk menjalankan animasi transisi partikel:</p>
+
+            <div class="change-grid">
+              <button class="change-chip" onclick="triggerTransition('mencair', this)">1. Mencair (Padat → Cair)</button>
+              <button class="change-chip" onclick="triggerTransition('membeku', this)">2. Membeku (Cair → Padat)</button>
+              <button class="change-chip" onclick="triggerTransition('menguap', this)">3. Menguap (Cair → Gas)</button>
+              <button class="change-chip" onclick="triggerTransition('mengembun', this)">4. Mengembun (Gas → Cair)</button>
+              <button class="change-chip" onclick="triggerTransition('menyublim', this)">5. Menyublim (Padat → Gas)</button>
+              <button class="change-chip" onclick="triggerTransition('mengkristal', this)">6. Mengkristal (Gas → Padat)</button>
+            </div>
+
+            <div id="simExplanation" style="margin-top: 16px; background: white; padding: 16px; border-radius: 14px; border-left: 5px solid var(--sky-dark);">
+              <h4 style="color: var(--sky-dark); margin-bottom: 4px;">Keadaan Awal: Zat Padat</h4>
+              <p style="font-size: 0.92rem; color: var(--text-main);">
+                Partikel tersusun sangat rapat, teratur, dan hanya bergetar di tempatnya. Gaya tarik antarpartikel sangat kuat.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-footer-nav">
+          <button class="btn btn-outline" onclick="goToPage(3)">⬅️ Materi</button>
+          <button class="btn btn-warning" onclick="goToPage(5)">Main Game Edukasi ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 5: GAME EDUKASI ==================== -->
+    <section id="page-5" class="page">
+      <div class="card">
+        <h2 class="section-title">🎮 Zona Game Edukasi IPA</h2>
+        <p class="section-subtitle">Uji ketelitianmu melalui 3 permainan seru! Skor otomatis tersimpan ke laporan hasil belajar.</p>
+
+        <div class="game-header-bar">
+          <div>
+            <strong>Total Skor Game:</strong>
+            <span id="totalGameScoreDisplay" style="font-family: 'Fredoka'; font-size: 1.5rem; color: #c2410c; margin-left: 6px;">0</span> Poin
+          </div>
+          <button class="btn btn-outline" style="padding: 8px 16px; font-size: 0.9rem;" onclick="resetAllGames()">🔄 Ulang Semua Permainan</button>
+        </div>
+
+        <div class="game-tabs">
+          <button class="game-tab-btn active" onclick="switchGameTab('A', this)">🖼️ Game A: Cocokkan Gambar</button>
+          <button class="game-tab-btn" onclick="switchGameTab('B', this)">🔗 Game B: Susun Pasangan</button>
+          <button class="game-tab-btn" onclick="switchGameTab('C', this)">🏡 Game C: Tebak Contoh</button>
+        </div>
+
+        <!-- GAME A -->
+        <div id="game-A" class="game-box active">
+          <div style="background: #f0f9ff; padding: 20px; border-radius: 18px; border: 2px solid #bae6fd;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+              <span style="font-weight: 800; color: var(--sky-dark);">Soal <span id="gameAQNum">1</span> / 6</span>
+              <span style="font-weight: 800; color: #0f766e;">Skor Game A: <span id="gameAScore">0</span></span>
+            </div>
+            <div id="gameAPrompt" style="text-align: center; padding: 16px; background: white; border-radius: 16px; margin-bottom: 12px;"></div>
+            <div id="gameAOptions" class="game-grid-options"></div>
+            <p id="gameAFeedback" style="margin-top: 12px; font-weight: 800; text-align: center;"></p>
+          </div>
+        </div>
+
+        <!-- GAME B -->
+        <div id="game-B" class="game-box">
+          <div style="background: #f0fdfa; padding: 20px; border-radius: 18px; border: 2px solid #99f6e4;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+              <span style="font-weight: 800; color: #0f766e;">Pasangkan asal & hasil wujud untuk ke-6 proses:</span>
+              <span style="font-weight: 800; color: #0f766e;">Skor Game B: <span id="gameBScore">0</span></span>
+            </div>
+            <div id="gameBList"></div>
+            <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-mint" onclick="checkGameB()">✅ Cek Jawaban Game B</button>
+              <button class="btn btn-outline" onclick="initGameB()">🔄 Acak Ulang</button>
+            </div>
+            <p id="gameBFeedback" style="margin-top: 12px; font-weight: 800;"></p>
+          </div>
+        </div>
+
+        <!-- GAME C -->
+        <div id="game-C" class="game-box">
+          <div style="background: #fdf2f8; padding: 20px; border-radius: 18px; border: 2px solid #fbcfe8;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+              <span style="font-weight: 800; color: #be185d;">Kasus <span id="gameCQNum">1</span> / 6</span>
+              <span style="font-weight: 800; color: #be185d;">Skor Game C: <span id="gameCScore">0</span></span>
+            </div>
+            <div id="gameCPrompt" style="padding: 18px; background: white; border-radius: 16px; font-size: 1.08rem; font-weight: 700; text-align: center;"></div>
+            <div id="gameCOptions" class="game-grid-options"></div>
+            <p id="gameCFeedback" style="margin-top: 12px; font-weight: 800; text-align: center;"></p>
+          </div>
+        </div>
+
+        <div class="page-footer-nav">
+          <button class="btn btn-outline" onclick="goToPage(4)">⬅️ Simulasi</button>
+          <button class="btn btn-pink" onclick="goToPage(6)">Lanjut ke Kuis Evaluasi ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 6: KUIS ==================== -->
+    <section id="page-6" class="page">
+      <div class="card">
+        <h2 class="section-title">📝 Kuis Evaluasi Perubahan Wujud Zat</h2>
+        <p class="section-subtitle">Jawablah 10 soal pilihan ganda berikut dengan teliti dan jujur. Setiap soal bernilai 10 poin.</p>
+
+        <div id="quizContainer"></div>
+
+        <div id="quizSummaryBanner" style="display: none; background: #ecfeff; border: 2px solid #06b6d4; padding: 20px; border-radius: 18px; margin-bottom: 16px;">
+          <h3 style="color: #0e7490; margin-bottom: 8px;">🎉 Kuis Selesai!</h3>
+          <p id="quizSummaryText" style="font-weight: 700; font-size: 1.05rem;"></p>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button id="btnSubmitQuiz" class="btn btn-primary" onclick="submitQuiz()">✅ Selesai & Lihat Pembahasan</button>
+          <button id="btnGoResult" class="btn btn-warning" style="display: none;" onclick="goToPage(7)">🏆 Buka Halaman Hasil Belajar ➡️</button>
+        </div>
+
+        <div class="page-footer-nav">
+          <button class="btn btn-outline" onclick="goToPage(5)">⬅️ Game Edukasi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 7: HASIL BELAJAR ==================== -->
+    <section id="page-7" class="page">
+      <div class="card">
+        <h2 class="section-title">🏆 Laporan Hasil Belajar Siswa</h2>
+        <p class="section-subtitle">Periksa kembali data dan nilaimu sebelum mengirimkannya ke Google Spreadsheet guru.</p>
+
+        <div style="background: #f0f9ff; padding: 18px; border-radius: 16px; border: 2px solid #bae6fd; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between;">
+          <div>
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">Nama Siswa</span>
+            <h3 id="resNama" style="color: var(--sky-dark); font-size: 1.35rem;">-</h3>
+          </div>
+          <div>
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">Kelas</span>
+            <h3 id="resKelas" style="color: var(--sky-dark); font-size: 1.35rem;">-</h3>
+          </div>
+          <div>
+            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">Skor Game Edukasi</span>
+            <h3 id="resSkorGame" style="color: #0f766e; font-size: 1.35rem;">0</h3>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="stat-card">
+            <span>Nilai Kuis</span>
+            <strong id="resNilaiKuis">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Jawaban Benar</span>
+            <strong id="resBenar" style="color: #16a34a;">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Jawaban Salah</span>
+            <strong id="resSalah" style="color: #dc2626;">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Predikat</span>
+            <strong id="resPredikat" style="font-size: 1.25rem; color: #c2410c;">Belum Kuis</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px;">
+          <button class="btn btn-outline" onclick="ulangKuis()">🔄 Ulang Kuis</button>
+          <button id="btnKirimHasil" class="btn btn-primary" onclick="kirimHasilKeSpreadsheet()">📤 Kirim Hasil ke Guru</button>
+        </div>
+
+        <div id="statusNotif" class="alert-box"></div>
+
+        <div class="page-footer-nav">
+          <button class="btn btn-outline" onclick="goToPage(6)">⬅️ Kembali ke Kuis</button>
+          <button class="btn btn-outline" onclick="goToPage(1)">🏠 Ke Beranda</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       KONFIGURASI URL WEB APP GOOGLE APPS SCRIPT
+       Ganti URL di bawah ini dengan URL Web App hasil deployment Code.gs Anda
+       ========================================================================= */
+    const GOOGLE_SCRIPT_URL = "PASTE_URL_WEB_APP_GOOGLE_APPS_SCRIPT_DI_SINI";
+
+    /* =========================================================================
+       STATE APLIKASI
+       ========================================================================= */
+    const appState = {
+      nama: "",
+      kelas: "",
+      soundOn: true,
+      gameScores: { A: 0, B: 0, C: 0 },
+      quizSubmitted: false,
+      quizScore: 0,
+      quizCorrect: 0,
+      quizWrong: 0,
+      predikat: "Belum Kuis"
+    };
+
+    /* =========================================================================
+       WEB AUDIO API (SUARA INTERAKTIF TANPA FILE EKSTERNAL)
+       ========================================================================= */
+    let audioCtx = null;
+    function playTone(type) {
+      if (!appState.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === "click") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.28);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      appState.soundOn = !appState.soundOn;
+      document.getElementById("soundToggle").textContent = appState.soundOn ? "🔊 Suara: ON" : "🔇 Suara: OFF";
+      if (appState.soundOn) playTone("click");
+    }
+
+    /* =========================================================================
+       NAVIGASI HALAMAN & IDENTITAS SISWA
+       ========================================================================= */
+    function goToPage(pageNum) {
+      playTone("click");
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(`page-${pageNum}`).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.page) === pageNum);
+      });
+
+      if (pageNum === 7) updateResultPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function mulaiBelajar() {
+      const nama = document.getElementById("inputNama").value.trim();
+      const kelas = document.getElementById("inputKelas").value.trim();
+
+      if (!nama || !kelas) {
+        playTone("wrong");
+        alert("Halo! Silakan isi Nama Lengkap dan Kelas kamu terlebih dahulu sebelum mulai belajar ya.");
+        return;
+      }
+
+      appState.nama = nama;
+      appState.kelas = kelas;
+      document.getElementById("studentBadge").style.display = "inline-block";
+      document.getElementById("badgeText").textContent = `${nama} (${kelas})`;
+      playTone("correct");
+      goToPage(2);
+    }
+
+    /* =========================================================================
+       HALAMAN 3: DATA & RENDER MATERI INTERAKTIF
+       ========================================================================= */
+    const materiData = [
+      {
+        id: "mencair",
+        nama: "1. Mencair",
+        emoji: "🧊➡️💧",
+        arah: "Padat menjadi Cair",
+        kalor: "Menyerap Kalor (Panas)",
+        kalorType: "heat-in",
+        penjelasan: "Mencair adalah peristiwa perubahan wujud zat dari padat menjadi cair karena zat menerima atau menyerap energi panas (kalor) dari lingkungan sehingga ikatan partikelnya merenggang.",
+        contoh: "Es batu yang dibiarkan di ruang terbuka berubah menjadi air, mentega yang dipanaskan di wajan, dan lilin yang meleleh saat dibakar.",
+        svg: `<svg viewBox="0 0 220 150" width="200">
+                <rect x="25" y="45" width="55" height="55" rx="12" fill="#7dd3fc" stroke="#0284c7" stroke-width="3"/>
+                <text x="52" y="78" text-anchor="middle" font-size="24">🧊</text>
+                <path d="M92 72 L126 72" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="124,64 138,72 124,80" fill="#f97316"/>
+                <text x="112" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#c2410c">+ Kalor</text>
+                <ellipse cx="172" cy="92" rx="34" ry="14" fill="#38bdf8"/>
+                <text x="172" y="75" text-anchor="middle" font-size="28">💧</text>
+              </svg>`
+      },
+      {
+        id: "membeku",
+        nama: "2. Membeku",
+        emoji: "💧➡️🧊",
+        arah: "Cair menjadi Padat",
+        kalor: "Melepaskan Kalor (Didinginkan)",
+        kalorType: "heat-out",
+        penjelasan: "Membeku adalah perubahan wujud zat dari cair menjadi padat. Peristiwa ini terjadi karena zat melepaskan kalor (suhu turun) sehingga partikel-partikelnya bergerak lambat dan tersusun rapat.",
+        contoh: "Air yang dimasukkan ke dalam freezer berubah menjadi es batu, pembuatan agar-agar yang mengeras setelah dingin, dan lelehan lilin yang kembali memadat.",
+        svg: `<svg viewBox="0 0 220 150" width="200">
+                <ellipse cx="52" cy="92" rx="32" ry="13" fill="#38bdf8"/>
+                <text x="52" y="75" text-anchor="middle" font-size="28">💧</text>
+                <path d="M92 72 L126 72" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="124,64 138,72 124,80" fill="#0284c7"/>
+                <text x="112" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">- Kalor</text>
+                <rect x="145" y="45" width="55" height="55" rx="12" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+                <text x="172" y="78" text-anchor="middle" font-size="24">🧊</text>
+              </svg>`
+      },
+      {
+        id: "menguap",
+        nama: "3. Menguap",
+        emoji: "💧➡️💨",
+        arah: "Cair menjadi Gas",
+        kalor: "Menyerap Kalor (Panas)",
+        kalorType: "heat-in",
+        penjelasan: "Menguap adalah perubahan wujud zat dari cair menjadi gas. Zat cair menyerap kalor sehingga partikel-partikel di permukaannya memiliki cukup energi untuk terlepas ke udara bebas.",
+        contoh: "Air yang direbus hingga mendidih mengeluarkan uap air, pakaian basah yang mengering saat dijemur di bawah matahari, dan parfum yang disemprotkan ke kulit.",
+        svg: `<svg viewBox="0 0 220 150" width="200">
+                <rect x="24" y="65" width="58" height="36" rx="8" fill="#0ea5e9"/>
+                <text x="53" y="88" text-anchor="middle" font-size="22">🍲</text>
+                <path d="M92 72 L126 72" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="124,64 138,72 124,80" fill="#f97316"/>
+                <text x="112" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#c2410c">+ Kalor</text>
+                <text x="172" y="80" text-anchor="middle" font-size="34">💨</text>
+              </svg>`
+      },
+      {
+        id: "mengembun",
+        nama: "4. Mengembun",
+        emoji: "💨➡️💧",
+        arah: "Gas menjadi Cair",
+        kalor: "Melepaskan Kalor (Didinginkan)",
+        kalorType: "heat-out",
+        penjelasan: "Mengembun (kondensasi) adalah perubahan wujud zat dari gas menjadi cair. Uap air di udara melepaskan kalor saat menyentuh permukaan benda yang lebih dingin.",
+        contoh: "Munculnya titik-titik air di dinding luar gelas berisi es, embun pada daun di pagi hari, dan terbentuknya titik air di bagian dalam tutup panci.",
+        svg: `<svg viewBox="0 0 220 150" width="200">
+                <text x="52" y="80" text-anchor="middle" font-size="34">☁️</text>
+                <path d="M92 72 L126 72" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="124,64 138,72 124,80" fill="#0284c7"/>
+                <text x="112" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">- Kalor</text>
+                <text x="172" y="82" text-anchor="middle" font-size="34">🥤</text>
+                <circle cx="152" cy="70" r="3" fill="#0284c7"/>
+                <circle cx="192" cy="78" r="3" fill="#0284c7"/>
+              </svg>`
+      },
+      {
+        id: "menyublim",
+        nama: "5. Menyublim",
+        emoji: "🧼➡️💨",
+        arah: "Padat menjadi Gas",
+        kalor: "Menyerap Kalor (Panas)",
+        kalorType: "heat-in",
+        penjelasan: "Menyublim adalah perubahan wujud langsung dari padat menjadi gas tanpa melewati fase cair terlebih dahulu karena zat menyerap kalor dari sekitarnya.",
+        contoh: "Kapur barus (kamper) di dalam lemari pakaian yang lama-kelamaan mengecil dan habis sambil mengeluarkan bau harum, serta dry ice (es kering) yang mengeluarkan asap putih.",
+        svg: `<svg viewBox="0 0 220 150" width="200">
+                <circle cx="52" cy="74" r="24" fill="#f472b6" stroke="#db2777" stroke-width="3"/>
+                <text x="52" y="79" text-anchor="middle" font-size="11" font-weight="bold" fill="white">KAMPER</text>
+                <path d="M92 72 L126 72" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="124,64 138,72 124,80" fill="#f97316"/>
+                <text x="112" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#c2410c">+ Kalor</text>
+                <text x="172" y="80" text-anchor="middle" font-size="34">🌬️</text>
+              </svg>`
+      },
+      {
+        id: "mengkristal",
+        nama: "6. Mengkristal",
+        emoji: "💨➡️❄️",
+        arah: "Gas menjadi Padat",
+        kalor: "Melepaskan Kalor (Didinginkan)",
+        kalorType: "heat-out",
+        penjelasan: "Mengkristal (deposisi) adalah perubahan wujud langsung dari gas menjadi padat tanpa melalui fase cair karena zat melepaskan kalor secara drastis.",
+        contoh: "Terbentuknya butiran salju atau kristal es dari uap air di awan yang bersuhu sangat dingin, serta terbentuknya bunga es pada dinding freezer kulkas.",
+        svg: `<svg viewBox="0 0 220 150" width="200">
+                <text x="52" y="80" text-anchor="middle" font-size="34">💨</text>
+                <path d="M92 72 L126 72" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="124,64 138,72 124,80" fill="#0284c7"/>
+                <text x="112" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">- Kalor</text>
+                <text x="172" y="82" text-anchor="middle" font-size="36">❄️</text>
+              </svg>`
+      }
+    ];
+
+    function initMateri() {
+      const tabsEl = document.getElementById("materiTabs");
+      tabsEl.innerHTML = materiData.map((m, idx) => `
+        <button class="materi-tab ${idx === 0 ? "active" : ""}" onclick="selectMateri(${idx}, this)">
+          <span class="m-emoji">${m.emoji}</span>
+          ${m.nama}
+        </button>
+      `).join("");
+      renderMateri(0);
+    }
+
+    function selectMateri(idx, btn) {
+      playTone("click");
+      document.querySelectorAll(".materi-tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      renderMateri(idx);
+    }
+
+    function renderMateri(idx) {
+      const m = materiData[idx];
+      document.getElementById("materiStage").innerHTML = `
+        <div class="materi-anim-box float-slow">
+          ${m.svg}
+          <div style="font-family: 'Fredoka'; font-size: 1.15rem; color: var(--sky-dark); margin-top: 8px;">${m.arah}</div>
+        </div>
+        <div>
+          <span class="heat-badge ${m.kalorType}">🔥 ${m.kalor}</span>
+          <h3 style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 8px;">${m.nama}</h3>
+          <p style="color: var(--text-main); font-weight: 600; margin-bottom: 12px; line-height: 1.55;">
+            ${m.penjelasan}
+          </p>
+          <div style="background: white; padding: 14px; border-radius: 14px; border-left: 4px solid var(--mint);">
+            <strong style="color: #065f46;">💡 Contoh dalam Kehidupan Sehari-hari:</strong>
+            <p style="font-size: 0.93rem; color: var(--text-muted); margin-top: 4px; font-weight: 600;">${m.contoh}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       HALAMAN 4: SIMULASI PARTIKEL CANVAS
+       ========================================================================= */
+    const canvas = document.getElementById("particleCanvas");
+    const ctx = canvas.getContext("2d");
+    let simState = "padat";
+    const particles = [];
+    const ROWS = 5, COLS = 7;
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const homeX = 125 + c * 28;
+        const homeY = 115 + r * 28;
+        particles.push({
+          homeX,
+          homeY,
+          x: homeX,
+          y: homeY,
+          vx: (Math.random() - 0.5) * 4,
+          vy: (Math.random() - 0.5) * 4
+        });
+      }
+    }
+
+    function setSimState(state) {
+      playTone("click");
+      simState = state;
+      document.querySelectorAll(".state-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`btnState${state.charAt(0).toUpperCase() + state.slice(1)}`).classList.add("active");
+
+      const exp = document.getElementById("simExplanation");
+      if (state === "padat") {
+        exp.style.borderLeftColor = "#0284c7";
+        exp.innerHTML = `<h4 style="color:#0284c7;">Wujud Padat</h4><p style="font-size:0.92rem;">Partikel tersusun sangat rapat dan teratur. Partikel hanya bergetar di posisinya sehingga bentuk dan volumenya tetap.</p>`;
+      } else if (state === "cair") {
+        exp.style.borderLeftColor = "#0d9488";
+        exp.innerHTML = `<h4 style="color:#0d9488;">Wujud Cair</h4><p style="font-size:0.92rem;">Jarak antarpartikel agak renggang dan dapat bergerak bebas berpindah tempat (mengalir), mengikuti bentuk wadahnya.</p>`;
+      } else {
+        exp.style.borderLeftColor = "#ea580c";
+        exp.innerHTML = `<h4 style="color:#ea580c;">Wujud Gas</h4><p style="font-size:0.92rem;">Partikel bergerak sangat cepat dan bebas ke segala arah memenuhi seluruh ruangan. Jarak antarpartikel sangat berjauhan.</p>`;
+      }
+    }
+
+    const transitionInfo = {
+      mencair: { target: "cair", title: "Mencair (Padat → Cair)", kalor: "MENERIMA / MENYERAP KALOR", desc: "Zat padat menyerap panas sehingga getaran partikel makin kuat dan ikatannya merenggang menjadi zat cair." },
+      membeku: { target: "padat", title: "Membeku (Cair → Padat)", kalor: "MELEPASKAN KALOR", desc: "Zat cair melepaskan panas ke lingkungan sehingga gerak partikel melambat dan terkunci rapat menjadi padat." },
+      menguap: { target: "gas", title: "Menguap (Cair → Gas)", kalor: "MENERIMA / MENYERAP KALOR", desc: "Zat cair menerima energi panas tinggi sehingga partikel terlepas bebas ke udara menjadi gas." },
+      mengembun: { target: "cair", title: "Mengembun (Gas → Cair)", kalor: "MELEPASKAN KALOR", desc: "Gas melepaskan panas saat menyentuh udara/benda dingin sehingga partikel kembali mendekat membentuk tetesan cair." },
+      menyublim: { target: "gas", title: "Menyublim (Padat → Gas)", kalor: "MENERIMA / MENYERAP KALOR", desc: "Zat padat menyerap kalor sehingga partikel langsung terlepas menjadi gas tanpa mencair terlebih dahulu." },
+      mengkristal: { target: "padat", title: "Mengkristal (Gas → Padat)", kalor: "MELEPASKAN KALOR", desc: "Gas melepaskan kalor secara cepat sehingga partikel langsung tersusun rapat membentuk kristal padat." }
+    };
+
+    function triggerTransition(type, chipEl) {
+      document.querySelectorAll(".change-chip").forEach(c => c.classList.remove("active"));
+      chipEl.classList.add("active");
+      const info = transitionInfo[type];
+      setSimState(info.target);
+
+      const isAbsorb = info.kalor.includes("MENERIMA");
+      const exp = document.getElementById("simExplanation");
+      exp.style.borderLeftColor = isAbsorb ? "#f97316" : "#0284c7";
+      exp.innerHTML = `
+        <span class="heat-badge ${isAbsorb ? "heat-in" : "heat-out"}">🔥 Zat ${info.kalor}</span>
+        <h4 style="color:#1e293b; margin-bottom:4px;">${info.title}</h4>
+        <p style="font-size:0.92rem;">${info.desc}</p>
+      `;
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Gambar wadah gelas beaker
+      ctx.strokeStyle = "rgba(186, 230, 253, 0.45)";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(45, 35, 330, 235);
+
+      particles.forEach(p => {
+        if (simState === "padat") {
+          p.x += (p.homeX - p.x) * 0.1 + (Math.random() - 0.5) * 2.2;
+          p.y += (p.homeY - p.y) * 0.1 + (Math.random() - 0.5) * 2.2;
+        } else if (simState === "cair") {
+          p.x += (Math.random() - 0.5) * 4.5;
+          p.y += (Math.random() - 0.35) * 3.5;
+          if (p.x < 62) p.x = 62;
+          if (p.x > 358) p.x = 358;
+          if (p.y < 145) p.y = 145;
+          if (p.y > 252) p.y = 252;
+        } else {
+          p.x += p.vx * 1.4;
+          p.y += p.vy * 1.4;
+          if (p.x < 60 || p.x > 360) p.vx *= -1;
+          if (p.y < 50 || p.y > 255) p.vy *= -1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
+        ctx.fillStyle = simState === "padat" ? "#38bdf8" : (simState === "cair" ? "#2dd4bf" : "#fb923c");
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    /* =========================================================================
+       HALAMAN 5: 3 GAME EDUKASI
+       ========================================================================= */
+    const allProsesNames = ["Mencair", "Membeku", "Menguap", "Mengembun", "Menyublim", "Mengkristal"];
+
+    function updateTotalGameScore() {
+      const total = appState.gameScores.A + appState.gameScores.B + appState.gameScores.C;
+      document.getElementById("totalGameScoreDisplay").textContent = total;
+      document.getElementById("resSkorGame").textContent = total;
+    }
+
+    function switchGameTab(tab, btn) {
+      playTone("click");
+      document.querySelectorAll(".game-tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".game-box").forEach(box => box.classList.remove("active"));
+      document.getElementById(`game-${tab}`).classList.add("active");
+    }
+
+    // --- GAME A: Cocokkan Gambar ---
+    const gameAQuestions = [
+      { visual: "🧊 ➡️ 💧", hint: "Es batu terkena sinar matahari berubah menjadi air", answer: "Mencair" },
+      { visual: "💧 ➡️ 🧊", hint: "Air dimasukkan ke dalam freezer kulkas", answer: "Membeku" },
+      { visual: "🍲💧 ➡️ 💨", hint: "Air dipanaskan di atas kompor hingga mendidih", answer: "Menguap" },
+      { visual: "💨 ➡️ 🥤💧", hint: "Titik-titik air muncul di bagian luar gelas dingin", answer: "Mengembun" },
+      { visual: "🧼(Kamper) ➡️ 🌬️", hint: "Kapur barus di lemari perlahan mengecil dan habis", answer: "Menyublim" },
+      { visual: "☁️💨 ➡️ ❄️", hint: "Uap air di awan dingin berubah menjadi kristal salju", answer: "Mengkristal" }
+    ];
+    let gameAIdx = 0;
+
+    function renderGameA() {
+      const q = gameAQuestions[gameAIdx];
+      document.getElementById("gameAQNum").textContent = gameAIdx + 1;
+      document.getElementById("gameAScore").textContent = appState.gameScores.A;
+      document.getElementById("gameAFeedback").textContent = "";
+      document.getElementById("gameAPrompt").innerHTML = `
+        <div style="font-size: 3rem; margin-bottom: 6px;">${q.visual}</div>
+        <div style="color: var(--text-muted); font-weight: 700;">${q.hint}</div>
+      `;
+      document.getElementById("gameAOptions").innerHTML = allProsesNames.map(name => `
+        <div class="game-opt-card" onclick="answerGameA('${name}', this)">${name}</div>
+      `).join("");
+    }
+
+    function answerGameA(choice, el) {
+      const q = gameAQuestions[gameAIdx];
+      const fb = document.getElementById("gameAFeedback");
+      if (choice === q.answer) {
+        playTone("correct");
+        el.classList.add("correct");
+        appState.gameScores.A = Math.min(60, appState.gameScores.A + 10);
+        updateTotalGameScore();
+        document.getElementById("gameAScore").textContent = appState.gameScores.A;
+        fb.style.color = "#15803d";
+        fb.textContent = "🎉 Tepat sekali! Lanjut ke gambar berikutnya...";
+        setTimeout(() => {
+          if (gameAIdx < gameAQuestions.length - 1) {
+            gameAIdx++;
+            renderGameA();
+          } else {
+            fb.textContent = "🏆 Hebat! Kamu menyelesaikan semua soal Game A!";
+          }
+        }, 850);
+      } else {
+        playTone("wrong");
+        el.classList.add("wrong");
+        fb.style.color = "#b91c1c";
+        fb.textContent = "❌ Kurang tepat, coba perhatikan perubahan wujudnya lagi!";
+      }
+    }
+
+    // --- GAME B: Susun Pasangan Asal & Hasil ---
+    const gameBPairs = [
+      { proses: "1. Mencair", pair: "Padat → Cair" },
+      { proses: "2. Membeku", pair: "Cair → Padat" },
+      { proses: "3. Menguap", pair: "Cair → Gas" },
+      { proses: "4. Mengembun", pair: "Gas → Cair" },
+      { proses: "5. Menyublim", pair: "Padat → Gas" },
+      { proses: "6. Mengkristal", pair: "Gas → Padat" }
+    ];
+
+    function initGameB() {
+      const options = [...gameBPairs.map(p => p.pair)].sort(() => Math.random() - 0.5);
+      document.getElementById("gameBFeedback").textContent = "";
+      document.getElementById("gameBList").innerHTML = gameBPairs.map((item, idx) => `
+        <div class="sort-row">
+          <strong>${item.proses}</strong>
+          <select id="selB_${idx}" class="form-control" style="padding: 8px 12px;">
+            <option value="">-- Pilih Pasangan Wujud --</option>
+            ${options.map(o => `<option value="${o}">${o}</option>`).join("")}
+          </select>
+        </div>
+      `).join("");
+    }
+
+    function checkGameB() {
+      let benarCount = 0;
+      gameBPairs.forEach((item, idx) => {
+        const sel = document.getElementById(`selB_${idx}`);
+        if (sel.value === item.pair) {
+          benarCount++;
+          sel.style.borderColor = "#22c55e";
+          sel.style.background = "#dcfce7";
+        } else {
+          sel.style.borderColor = "#ef4444";
+          sel.style.background = "#fee2e2";
+        }
+      });
+
+      appState.gameScores.B = benarCount * 10;
+      document.getElementById("gameBScore").textContent = appState.gameScores.B;
+      updateTotalGameScore();
+
+      const fb = document.getElementById("gameBFeedback");
+      if (benarCount === 6) {
+        playTone("correct");
+        fb.style.color = "#15803d";
+        fb.textContent = "🎉 Sempurna! Semua 6 pasangan perubahan wujud benar (+60 Poin)!";
+      } else {
+        playTone("wrong");
+        fb.style.color = "#b91c1c";
+        fb.textContent = `Kamu benar ${benarCount} dari 6 pasangan. Perbaiki kolom yang berwarna merah lalu cek lagi!`;
+      }
+    }
+
+    // --- GAME C: Tebak Contoh Sehari-hari ---
+    const gameCQuestions = [
+      { text: "Baju basah yang dijemur di bawah terik matahari menjadi kering.", answer: "Menguap" },
+      { text: "Mentega yang diletakkan di atas wajan panas berubah menjadi minyak cair.", answer: "Mencair" },
+      { text: "Terbentuknya bunga es pada dinding bagian dalam freezer kulkas.", answer: "Mengkristal" },
+      { text: "Daun-daun rumput di halaman rumah basah oleh titik air pada pagi hari.", answer: "Mengembun" },
+      { text: "Adonan agar-agar cair yang didiamkan di cetakan menjadi kenyal dan padat.", answer: "Membeku" },
+      { text: "Pengharum ruangan padat yang digantung di kamar lama-lama habis.", answer: "Menyublim" }
+    ];
+    let gameCIdx = 0;
+
+    function renderGameC() {
+      const q = gameCQuestions[gameCIdx];
+      document.getElementById("gameCQNum").textContent = gameCIdx + 1;
+      document.getElementById("gameCScore").textContent = appState.gameScores.C;
+      document.getElementById("gameCFeedback").textContent = "";
+      document.getElementById("gameCPrompt").textContent = `"${q.text}"`;
+      document.getElementById("gameCOptions").innerHTML = allProsesNames.map(name => `
+        <div class="game-opt-card" onclick="answerGameC('${name}', this)">${name}</div>
+      `).join("");
+    }
+
+    function answerGameC(choice, el) {
+      const q = gameCQuestions[gameCIdx];
+      const fb = document.getElementById("gameCFeedback");
+      if (choice === q.answer) {
+        playTone("correct");
+        el.classList.add("correct");
+        appState.gameScores.C = Math.min(60, appState.gameScores.C + 10);
+        updateTotalGameScore();
+        document.getElementById("gameCScore").textContent = appState.gameScores.C;
+        fb.style.color = "#15803d";
+        fb.textContent = "🎉 Benar! Kamu hebat mengenali peristiwa di sekitar kita!";
+        setTimeout(() => {
+          if (gameCIdx < gameCQuestions.length - 1) {
+            gameCIdx++;
+            renderGameC();
+          } else {
+            fb.textContent = "🏆 Luar biasa! Semua kasus Game C telah terselesaikan!";
+          }
+        }, 850);
+      } else {
+        playTone("wrong");
+        el.classList.add("wrong");
+        fb.style.color = "#b91c1c";
+        fb.textContent = "❌ Belum tepat, coba analisis wujud awal dan akhirnya ya!";
+      }
+    }
+
+    function resetAllGames() {
+      playTone("click");
+      appState.gameScores = { A: 0, B: 0, C: 0 };
+      gameAIdx = 0;
+      gameCIdx = 0;
+      updateTotalGameScore();
+      renderGameA();
+      initGameB();
+      renderGameC();
+    }
+
+    /* =========================================================================
+       HALAMAN 6: KUIS 10 SOAL PILIHAN GANDA & PEMBAHASAN
+       ========================================================================= */
+    const quizData = [
+      {
+        q: "1. Peristiwa perubahan wujud zat dari padat menjadi cair karena menyerap kalor disebut ....",
+        opts: ["Membeku", "Mencair", "Mengembun", "Menyublim"],
+        ans: 1,
+        exp: "Mencair adalah perubahan wujud padat menjadi cair akibat penyerapan energi panas (kalor)."
+      },
+      {
+        q: "2. Ibu meletakkan kapur barus di dalam lemari pakaian. Setelah dua minggu, kapur barus mengecil dan lemari berbau harum. Peristiwa ini dinamakan ....",
+        opts: ["Menguap", "Mengkristal", "Menyublim", "Mengembun"],
+        ans: 2,
+        exp: "Kapur barus (padat) berubah langsung menjadi gas harum tanpa mencair terlebih dahulu, disebut menyublim."
+      },
+      {
+        q: "3. Pada pagi hari yang dingin, sering ditemukan titik-titik air di permukaan daun meskipun malamnya tidak turun hujan. Hal ini terjadi karena proses ....",
+        opts: ["Mengembun", "Menguap", "Mencair", "Membeku"],
+        ans: 0,
+        exp: "Uap air di udara melepaskan kalor saat suhu udara turun di pagi hari sehingga berubah menjadi titik air (mengembun)."
+      },
+      {
+        q: "4. Kelompok perubahan wujud zat yang memerlukan atau menyerap kalor adalah ....",
+        opts: [
+          "Membeku, mengembun, dan mengkristal",
+          "Mencair, membeku, dan menguap",
+          "Mencair, menguap, dan menyublim",
+          "Mengembun, menyublim, dan mengkristal"
+        ],
+        ans: 2,
+        exp: "Mencair, menguap, dan menyublim semuanya membutuhkan panas (menyerap kalor) agar partikel zat dapat merenggang."
+      },
+      {
+        q: "5. Ketika air dimasukkan ke dalam freezer, air berubah menjadi es batu karena ....",
+        opts: [
+          "Air menyerap kalor dari freezer",
+          "Air melepaskan kalor ke lingkungan freezer",
+          "Partikel air bergerak semakin cepat",
+          "Volume air berkurang drastis"
+        ],
+        ans: 1,
+        exp: "Membeku terjadi ketika zat cair melepaskan kalor sehingga suhu turun dan partikel tersusun rapat menjadi padat."
+      },
+      {
+        q: "6. Terbentuknya butiran salju di atmosfer dan bunga es di dinding freezer merupakan contoh peristiwa ....",
+        opts: ["Menyublim", "Mengkristal (deposisi)", "Membeku", "Mengembun"],
+        ans: 1,
+        exp: "Uap air (gas) langsung berubah menjadi kristal es (padat) karena melepaskan kalor secara drastis."
+      },
+      {
+        q: "7. Pakaian basah yang dijemur di bawah sinar matahari akan cepat kering. Proses yang terjadi pada air di dalam pakaian tersebut adalah ....",
+        opts: ["Cair menjadi gas (menguap)", "Padat menjadi gas (menyublim)", "Gas menjadi cair (mengembun)", "Cair menjadi padat (membeku)"],
+        ans: 0,
+        exp: "Air pada pakaian menyerap panas matahari dan berubah wujud menjadi uap air (menguap)."
+      },
+      {
+        q: "8. Perhatikan ciri partikel berikut: 'Jarak antarpartikel sangat berjauhan, gaya tarik sangat lemah, dan bergerak sangat bebas ke segala arah.' Ciri tersebut dimiliki oleh zat berwujud ....",
+        opts: ["Padat", "Cair", "Gas", "Kristal"],
+        ans: 2,
+        exp: "Partikel gas memiliki jarak sangat renggang dan energi gerak tinggi sehingga memenuhi seluruh ruang."
+      },
+      {
+        q: "9. Saat kita membuat teh manis panas lalu menutup gelasnya, beberapa menit kemudian bagian dalam tutup gelas dipenuhi titik-titik air. Urutan perubahan wujud yang terjadi adalah ....",
+        opts: [
+          "Mencair lalu membeku",
+          "Menguap lalu mengembun",
+          "Menyublim lalu mengkristal",
+          "Mengembun lalu menguap"
+        ],
+        ans: 1,
+        exp: "Air panas menguap menjadi uap air, kemudian uap air menyentuh tutup gelas yang lebih dingin dan mengembun menjadi titik air."
+      },
+      {
+        q: "10. Siklus air di bumi (penguapan air laut, pembentukan awan, hingga turun hujan) selalu terjaga keseimbangannya. Sebagai pelajar berkarakter, sikap terbaik menyikapi fenomena alam tersebut adalah ....",
+        opts: [
+          "Menggunakan air secara berlebihan karena jumlahnya tak terbatas",
+          "Bersyukur atas kebesaran ciptaan Allah SWT dan menjaga kelestarian lingkungan",
+          "Membiarkan sampah menyumbat saluran air hujan",
+          "Tidak peduli terhadap perubahan cuaca di sekitar"
+        ],
+        ans: 1,
+        exp: "Memahami keteraturan perubahan wujud zat menumbuhkan rasa syukur kepada Allah SWT serta tanggung jawab menjaga lingkungan."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = quizData.map((item, idx) => `
+        <div class="quiz-item" id="quizItem_${idx}">
+          <div class="quiz-q">${item.q}</div>
+          <div class="quiz-options">
+            ${item.opts.map((opt, oIdx) => `
+              <label class="quiz-opt">
+                <input type="radio" name="q_${idx}" value="${oIdx}" />
+                <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="pembahasan-box" id="exp_${idx}"></div>
+        </div>
+      `).join("");
+    }
+
+    function getPredikat(nilai) {
+      if (nilai >= 90) return "Sangat Baik (A)";
+      if (nilai >= 80) return "Baik (B)";
+      if (nilai >= 70) return "Cukup (C)";
+      return "Perlu Bimbingan (D)";
+    }
+
+    function submitQuiz() {
+      let unanswered = 0;
+      quizData.forEach((_, idx) => {
+        if (!document.querySelector(`input[name="q_${idx}"]:checked`)) unanswered++;
+      });
+
+      if (unanswered > 0) {
+        playTone("wrong");
+        alert(`Masih ada ${unanswered} soal yang belum kamu jawab. Silakan lengkapi semua soal dengan teliti ya!`);
+        return;
+      }
+
+      let benar = 0;
+      quizData.forEach((item, idx) => {
+        const selected = Number(document.querySelector(`input[name="q_${idx}"]:checked`).value);
+        const expBox = document.getElementById(`exp_${idx}`);
+        expBox.style.display = "block";
+
+        // Kunci pilihan setelah submit
+        document.querySelectorAll(`input[name="q_${idx}"]`).forEach(inp => inp.disabled = true);
+
+        if (selected === item.ans) {
+          benar++;
+          expBox.className = "pembahasan-box benar";
+          expBox.innerHTML = `✅ <strong>Benar!</strong> ${item.exp}`;
+        } else {
+          expBox.className = "pembahasan-box salah";
+          expBox.innerHTML = `❌ <strong>Kurang Tepat.</strong> Jawaban benar: <strong>${String.fromCharCode(65 + item.ans)}. ${item.opts[item.ans]}</strong>.<br>💡 <em>Pembahasan:</em> ${item.exp}`;
+        }
+      });
+
+      const salah = quizData.length - benar;
+      const nilai = benar * 10;
+      const predikat = getPredikat(nilai);
+
+      appState.quizSubmitted = true;
+      appState.quizScore = nilai;
+      appState.quizCorrect = benar;
+      appState.quizWrong = salah;
+      appState.predikat = predikat;
+
+      playTone(nilai >= 70 ? "correct" : "wrong");
+
+      const banner = document.getElementById("quizSummaryBanner");
+      banner.style.display = "block";
+      document.getElementById("quizSummaryText").innerHTML = `
+        Nilai Akhir: <strong>${nilai} / 100</strong> | Benar: <strong>${benar}</strong> | Salah: <strong>${salah}</strong> | Predikat: <strong>${predikat}</strong>
+      `;
+
+      document.getElementById("btnSubmitQuiz").style.display = "none";
+      document.getElementById("btnGoResult").style.display = "inline-flex";
+      banner.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function ulangKuis() {
+      playTone("click");
+      appState.quizSubmitted = false;
+      appState.quizScore = 0;
+      appState.quizCorrect = 0;
+      appState.quizWrong = 0;
+      appState.predikat = "Belum Kuis";
+
+      document.getElementById("quizSummaryBanner").style.display = "none";
+      document.getElementById("btnSubmitQuiz").style.display = "inline-flex";
+      document.getElementById("btnGoResult").style.display = "none";
+      document.getElementById("statusNotif").style.display = "none";
+
+      renderQuiz();
+      goToPage(6);
+    }
+
+    /* =========================================================================
+       HALAMAN 7: HASIL BELAJAR & INTEGRASI GOOGLE SPREADSHEET
+       ========================================================================= */
+    function updateResultPage() {
+      const nama = appState.nama || document.getElementById("inputNama").value.trim() || "Belum Diisi";
+      const kelas = appState.kelas || document.getElementById("inputKelas").value.trim() || "Belum Diisi";
+      const totalGame = appState.gameScores.A + appState.gameScores.B + appState.gameScores.C;
+
+      document.getElementById("resNama").textContent = nama;
+      document.getElementById("resKelas").textContent = kelas;
+      document.getElementById("resSkorGame").textContent = totalGame;
+      document.getElementById("resNilaiKuis").textContent = appState.quizScore;
+      document.getElementById("resBenar").textContent = appState.quizCorrect;
+      document.getElementById("resSalah").textContent = appState.quizWrong;
+      document.getElementById("resPredikat").textContent = appState.predikat;
+    }
+
+    async function kirimHasilKeSpreadsheet() {
+      const nama = (appState.nama || document.getElementById("inputNama").value).trim();
+      const kelas = (appState.kelas || document.getElementById("inputKelas").value).trim();
+      const notif = document.getElementById("statusNotif");
+      const btn = document.getElementById("btnKirimHasil");
+
+      // Validasi input siswa
+      if (!nama || !kelas) {
+        playTone("wrong");
+        notif.className = "alert-box alert-error";
+        notif.style.display = "block";
+        notif.textContent = "⚠️ Nama siswa dan kelas belum diisi! Silakan isi di halaman Beranda terlebih dahulu.";
+        return;
+      }
+
+      if (!appState.quizSubmitted) {
+        playTone("wrong");
+        notif.className = "alert-box alert-error";
+        notif.style.display = "block";
+        notif.textContent = "⚠️ Kamu belum menyelesaikan kuis! Selesaikan 10 soal kuis terlebih dahulu sebelum mengirim hasil.";
+        return;
+      }
+
+      // Validasi konfigurasi URL Web App
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PASTE_URL_WEB_APP")) {
+        playTone("wrong");
+        notif.className = "alert-box alert-error";
+        notif.style.display = "block";
+        notif.textContent = "⚠️ URL Web App Google Apps Script belum dikonfigurasi oleh guru di dalam kode index.html.";
+        return;
+      }
+
+      const payload = {
+        nama: nama,
+        kelas: kelas,
+        skorGame: appState.gameScores.A + appState.gameScores.B + appState.gameScores.C,
+        skorKuis: appState.quizScore,
+        jumlahBenar: appState.quizCorrect,
+        jumlahSalah: appState.quizWrong,
+        predikat: appState.predikat
+      };
+
+      // Tampilkan status sedang mengirim (JANGAN tampilkan sukses sebelum konfirmasi server)
+      btn.disabled = true;
+      btn.textContent = "⏳ Sedang Mengirim Data...";
+      notif.className = "alert-box alert-loading";
+      notif.style.display = "block";
+      notif.textContent = "⏳ Menghubungkan ke server Google Spreadsheet, mohon tunggu...";
+
+      try {
+        // Menggunakan Content-Type text/plain agar terhindar dari CORS preflight block pada Apps Script
+        // namun tetap dapat diparsing JSON.parse(e.postData.contents) di Code.gs
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP Error status ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (result.status === "success") {
+          playTone("correct");
+          notif.className = "alert-box alert-success";
+          notif.innerHTML = `✅ <strong>Berhasil Terkirim!</strong> ${result.message} (Waktu tercatat: ${result.timestamp})`;
+          btn.textContent = "✅ Hasil Sudah Terkirim";
+        } else {
+          throw new Error(result.message || "Server menolak data.");
+        }
+      } catch (error) {
+        playTone("wrong");
+        notif.className = "alert-box alert-error";
+        notif.innerHTML = `❌ <strong>Gagal Mengirim Data:</strong> Periksa koneksi internet Anda atau pastikan izin Web App sudah diatur ke <em>"Siapa saja (Anyone)"</em>.<br><small>Detail teknis: ${error.message}</small>`;
+        btn.disabled = false;
+        btn.textContent = "📤 Kirim Ulang Hasil ke Guru";
+      }
+    }
+
+    /* =========================================================================
+       INISIALISASI AWAL
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      initMateri();
+      animateParticles();
+      renderGameA();
+      initGameB();
+      renderGameC();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
